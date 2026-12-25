@@ -61,8 +61,15 @@
   <!-- Blog Hub & Articles -->
   <url>
     <loc>https://focusport.in/blog/index.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://focusport.in/blog/regain-alternatives-android.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
