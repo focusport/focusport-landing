@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF9">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1115">
+    <meta name="color-scheme" content="light dark">
+    <meta charset="UTF-8"/>
+    <script>try{var t=localStorage.getItem('focusport_theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>How App Blocking Works on Android: Permissions, Safety &amp; Limits | FocusPort</title>
+    <meta name="description" content="Plain-English guide to how Android app blockers work under the hood: Usage Access, Accessibility Service, Device Admin, privacy safety, and real OS limits."/>
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://focusport.in/blog/how-app-blocking-works-on-android.html" />
+    <meta property="og:title" content="How App Blocking Works on Android: Permissions, Safety &amp; Limits"/>
+    <meta property="og:description" content="Understand why Android app blockers ask for Accessibility and Device Admin permissions, what they can actually see, and what Android never lets them block."/>
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://focusport.in/blog/how-app-blocking-works-on-android.html">
+    <meta property="og:site_name" content="FocusPort">
+    <meta property="og:image" content="https://focusport.in/og-image.png" />
+    <link rel="apple-touch-icon" href="../app-logo.webp">
+    <link rel="icon" type="image/png" href="../app-logo.webp">
+    <link rel="preload" href="../fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../styles.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://focusport.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://focusport.in/blog/index.html" },
+            { "@type": "ListItem", "position": 3, "name": "How App Blocking Works on Android", "item": "https://focusport.in/blog/how-app-blocking-works-on-android.html" }
+          ]
+        },
+        {
+          "@type": "Article",
+          "headline": "How App Blocking Works on Android: Permissions, Safety & Limits",
+          "description": "Plain-English guide to how Android app blockers work under the hood: Usage Access, Accessibility Service, Device Admin, privacy safety, and real OS limits.",
+          "inLanguage": "en",
+          "url": "https://focusport.in/blog/how-app-blocking-works-on-android.html",
+          "publisher": { "@type": "Organization", "name": "FocusPort", "url": "https://focusport.in/" },
+          "author": { "@type": "Person", "name": "FocusPort Team" },
+          "datePublished": "2027-01-13",
+          "dateModified": "2027-01-13"
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <img src="../app-logo-64.webp" alt="FocusPort logo" width="32" height="32" class="nav-logo-icon" decoding="async">
+                <span class="nav-logo-text">FocusPort</span>
+            </a>
+            <div class="nav-right">
+                <nav class="nav-links" aria-label="Main Navigation">
+                    <a href="../features.html">Features</a>
+                    <a href="../students.html">For Students</a>
+                    <a href="../professionals.html">For Professionals</a>
+                    <a href="index.html" class="active" aria-current="page">Blog</a>
+                    <a href="../faq.html">FAQ</a>
+                </nav>
+                <div class="nav-actions">
+                    <a href="../windows.html" class="nav-link-secondary">Windows</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.focusport.app&referrer=utm_source%3Dfocusport_blog%26utm_medium%3Dorganic%26utm_campaign%3Dhow_app_blocking_works" target="_blank" rel="noopener" class="btn-header-cta">Get the app</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-container" style="padding-top: 48px;">
+        <div class="breadcrumbs">
+            <a href="../index.html">Home</a><span>/</span><a href="index.html">Blog</a><span>/</span><span>How App Blocking Works on Android</span>
+        </div>
+
+        <header style="margin-bottom: 28px;">
+            <div style="display: inline-block; font-size: 11px; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Education &amp; Trust</div>
+            <h1 style="font-size: clamp(24px, 3.5vw, 36px); font-weight: 800; color: var(--text); letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 12px;">How App Blocking Works on Android: Permissions, Safety &amp; Limits</h1>
+            <div style="display: flex; gap: 16px; font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);">
+                <span>FocusPort Team</span><span>•</span><span>Draft — Jan 13, 2027</span><span>•</span><span>6 min read</span>
+            </div>
+        </header>
+
+        <article>
+            <p><strong>Short answer:</strong> Android does not include a built-in "lock app until 5 PM" API for third-party developers. Legitimate app blockers rely on three system permissions—<strong>Usage Access</strong>, <strong>Accessibility Service</strong>, and optionally <strong>Device Admin</strong>—to detect when a restricted app opens and add friction against disabling the blocker mid-session.</p>
+
+            <h2>The three permissions most blockers ask for</h2>
+            <ul>
+                <li><strong>Usage Access:</strong> Lets the app see which app is currently in the foreground so it knows when to trigger a block screen.</li>
+                <li><strong>Accessibility Service:</strong> Allows faster foreground detection and helps catch attempts to open Settings or bypass the active session. Because this is a powerful permission, you should always check the developer's privacy policy before granting it.</li>
+                <li><strong>Device Admin:</strong> Optional extra protection used by strict blockers to add friction against uninstalling the app while a focus session is active.</li>
+            </ul>
+
+            <h2>How to check if an app blocker is safe to trust</h2>
+            <ol>
+                <li>Read its <strong>Prominent Disclosure</strong> and privacy policy—it should clearly explain what data stays on your device. (You can read <a href="../privacy-policy.html">FocusPort's privacy policy here</a>.)</li>
+                <li>Check whether the app collects only what it needs rather than unrelated data like contacts or microphone access.</li>
+                <li>Be skeptical of any app promising "100% impossible to remove."</li>
+            </ol>
+
+            <h2>What Android never lets any consumer blocker stop</h2>
+            <p>By design, Android preserves user control at the OS level. No regular Play Store app can prevent a <strong>Safe Mode reboot</strong> or a <strong>factory reset</strong>. The goal of strict mode isn't to take over your phone permanently—it's to add enough friction that an impulsive habit can't undo your focus session in two taps.</p>
+
+            <h2>Why blockers sometimes stop working on HyperOS (Xiaomi, Redmi, POCO)</h2>
+            <p>On heavily customized Android skins like <strong>Xiaomi's HyperOS</strong> (and similar battery managers), focus sessions can occasionally pause or stop mid-session even when you granted Accessibility and Usage Access. This happens because the OS aggressively kills background services to save battery.</p>
+            <ol>
+                <li>Enable <strong>Autostart</strong> for your blocker app in Settings → Apps → Permissions.</li>
+                <li>Set <strong>Battery Saver</strong> for the app to <strong>No restrictions</strong>.</li>
+                <li>Open <strong>Recents</strong>, press and hold the app card, and tap the <strong>lock icon</strong> so clearing background apps doesn't close it.</li>
+            </ol>
+
+            <h2>Fine-grained blocking beyond whole apps</h2>
+            <p>On Android, modern blockers like FocusPort don't only lock entire apps—they also let you control specific distractions inside them, such as:</p>
+            <ul>
+                <li><strong>Specific website rules:</strong> Block individual websites, use a custom blocklist, or allow only specific study/work sites.</li>
+                <li><strong>YouTube focus controls:</strong> Block YouTube Shorts and the home feed while allowing specific YouTube channels or videos by title so you can keep watching lectures without getting pulled into recommendations.</li>
+                <li><strong>Cross-device sync:</strong> Start focus sessions across multiple devices at once between Android and Windows.</li>
+            </ul>
+
+            <div style="display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 36px 0;">
+                <a href="../privacy-policy.html" class="btn-secondary">Read FocusPort Privacy Policy</a>
+                <a href="../faq.html" class="btn-primary">Read FocusPort FAQ</a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <span>© 2026 FocusPort. All rights reserved.</span>
+                <span>support@focusport.in</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "why-you-keep-uninstalling-app-blockers",
+    "publishDate": "2026-12-30",
+    "approved": true,
+    "category": "Awareness",
+    "readTime": "5 min read",
+    "title": "Why You Keep Uninstalling App Blockers (It Isn't Just Willpower)",
+    "description": "Most people don't fail at app blocking because they lack discipline. Here's why craving waves and impulsive uninstalls happen, and how to design friction that fits your day."
+  },
+  {
+    "slug": "block-social-media-apps-windows-11",
+    "publishDate": "2027-01-06",
+    "approved": true,
+    "category": "Problem + Solution",
+    "readTime": "6 min read",
+    "title": "How to Block Social Media Apps on Windows 11 (Practical Guide)",
+    "description": "Practical ways to block distracting desktop apps on Windows 11—from built-in Focus Sessions and Startup controls to strict session-based app blockers."
+  },
+  {
+    "slug": "how-app-blocking-works-on-android",
+    "publishDate": "2027-01-13",
+    "approved": true,
+    "category": "Education & Trust",
+    "readTime": "6 min read",
+    "title": "How App Blocking Works on Android: Permissions, Safety & Limits",
+    "description": "Plain-English guide to Usage Access, Accessibility Service, Device Admin, why HyperOS stops background blockers, and FocusPort's website and YouTube controls."
+  },
+  {
+    "slug": "cold-turkey-alternative-windows-android",
+    "publishDate": "2027-01-20",
+    "approved": true,
+    "category": "Comparison",
+    "readTime": "6 min read",
+    "title": "Cold Turkey Alternative for Windows and Android: Honest Comparison",
+    "description": "Comparing Cold Turkey Blocker with FocusPort and Freedom—including CMD/Settings blocking, admin profile control, schedules, and cross-device sync."
+  }
+]
